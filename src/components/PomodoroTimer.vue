@@ -106,6 +106,10 @@ const longBreakInterval = ref(4) // 长休息间隔
 // 计时器引用
 let timerInterval: number | null = null
 
+// 音频对象
+const startSound = new Audio('/time-start.mp3')
+const endSound = new Audio('/time-end.mp3')
+
 // 模式配置
 const modes: ModeConfig[] = [
   { type: 'work', label: '工作', duration: workDuration.value * 60, color: '#e74c3c' },
@@ -136,11 +140,36 @@ const timerStyle = computed(() => {
 })
 
 // 方法
+const playStartSound = () => {
+  try {
+    startSound.currentTime = 0
+    startSound.play().catch(error => {
+      console.error('播放开始声音失败:', error)
+    })
+  } catch (error) {
+    console.error('播放开始声音失败:', error)
+  }
+}
+
+const playEndSound = () => {
+  try {
+    endSound.currentTime = 0
+    endSound.play().catch(error => {
+      console.error('播放结束声音失败:', error)
+    })
+  } catch (error) {
+    console.error('播放结束声音失败:', error)
+  }
+}
+
 const startTimer = () => {
   if (timerInterval) return
   
   isRunning.value = true
   isPaused.value = false
+  
+  // 播放开始声音
+  playStartSound()
   
   timerInterval = window.setInterval(() => {
     if (timeLeft.value > 0) {
@@ -177,6 +206,9 @@ const toggleTimer = () => {
 
 const completeSession = () => {
   pauseTimer()
+  
+  // 播放结束声音
+  playEndSound()
   
   if (activeMode.value === 'work') {
     completedSessions.value++
