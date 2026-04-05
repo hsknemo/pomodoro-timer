@@ -107,8 +107,8 @@ const longBreakInterval = ref(4) // 长休息间隔
 let timerInterval: number | null = null
 
 // 音频对象
-const startSound = new Audio('/time-start.mp3')
-const endSound = new Audio('/time-end.mp3')
+const startSound = new Audio('/audio/time-start.mp3')
+const endSound = new Audio('/audio/time-end.mp3')
 
 // 模式配置
 const modes: ModeConfig[] = [
